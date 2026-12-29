@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات عقارات الإمارات — أنس الحمصي</title>
+<meta name="description" content="أرسل طلبك: شراء أو إيجار أو رهن عقاري في الإمارات. أوصل الطلب إلى مكاتب عقارية مرخّصة بموافقتك.">
+<meta property="og:title" content="UAE property requests — Anas Alhomsi">
+<meta property="og:description" content="Buy, rent or mortgage in the UAE. Send your request; it goes to licensed agencies with your consent.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f3d33'/%3E%3Cpath d='M18 34l14-13 14 13v14H18z' fill='%23f7f3ec'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --green:#0f3d33;
+    --green-2:#175a4b;
+    --sand:#f7f3ec;
+    --card:#ffffff;
+    --ink:#14201d;
+    --muted:#5c6b66;
+    --line:#ddd5c7;
+    --gold:#b98a3c;
+    --wa:#128c7e;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--sand);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Kufi Arabic","Noto Sans Arabic",Roboto,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 14px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;flex:none}
+  .mark svg{width:20px;height:20px}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:12px;color:var(--muted)}
+  .langs{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 10px}
+  .langs button{
+    flex:none;border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .langs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  h1{font-size:clamp(26px,7vw,38px);line-height:1.25;margin:6px 0 8px;letter-spacing:-.2px}
+  .sub{margin:0 0 20px;color:var(--muted);font-size:16px;max-width:56ch}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:0 8px 28px rgba(15,61,51,.06);
+  }
+  fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+  legend,label.lbl{display:block;font-size:13px;font-weight:700;letter-spacing:.2px;color:var(--green);margin-bottom:8px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg.two{grid-template-columns:repeat(2,1fr)}
+  .seg button{
+    border:1px solid var(--line);background:#fdfcf9;color:var(--ink);border-radius:12px;
+    padding:12px 6px;font-size:14px;font-family:inherit;cursor:pointer;font-weight:600;line-height:1.25;
+  }
+  .seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  input[type=text],input[type=number],textarea,select{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#fdfcf9;color:var(--ink);
+    padding:13px 14px;font-size:16px;font-family:inherit;line-height:1.4;
+  }
+  textarea{resize:vertical;min-height:76px}
+  input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--green-2);outline-offset:2px}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:430px){.row2{grid-template-columns:1fr}}
+  .money{position:relative}
+  .money .cur{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);font-weight:700}
+  .money input{padding-inline-start:52px}
+  .consent{display:flex;gap:10px;align-items:flex-start;background:#f4f8f6;border:1px solid #d5e3dc;border-radius:12px;padding:12px}
+  .consent input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--green)}
+  .consent label{font-size:14px;line-height:1.5;color:var(--ink)}
+  .preview{margin-top:16px;background:#f4f1ea;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+  .preview b{display:block;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .preview p{margin:0;white-space:pre-line;font-size:14px;color:#33403c}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  @media(max-width:430px){.actions{grid-template-columns:1fr}}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:14px;
+    padding:15px 14px;font-size:15px;font-weight:700;font-family:inherit;border:1px solid transparent;cursor:pointer;
+  }
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-wa{background:var(--wa);color:#fff}
+  .btn-mail{background:#fff;color:var(--green);border-color:var(--green)}
+  .err{margin-top:10px;font-size:14px;color:#a4342b;font-weight:600;display:none}
+  .err.on{display:block}
+  .note{margin:12px 2px 0;font-size:13px;color:var(--muted)}
+  .about{margin-top:22px;border-inline-start:3px solid var(--gold);background:#fffaf1;border-radius:12px;padding:14px 16px}
+  .about b{display:block;font-size:13px;letter-spacing:.3px;color:#7a5a1f;margin-bottom:6px}
+  .about p{margin:0;font-size:14px;color:#4a4438}
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer a{color:var(--green);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5 12 5l8 7.5V20a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="#f7f3ec"/></svg>
+      </span>
+      <div>
+        <b>Anas Alhomsi</b>
+        <span id="brandSub">طلبات عقارات الإمارات</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="langs" id="langs" aria-label="Language"></nav>
+
+  <h1 id="h1"></h1>
+  <p class="sub" id="sub"></p>
+
+  <form class="card" id="form" novalidate>
+    <fieldset>
+      <legend id="lPurpose"></legend>
+      <div class="seg" id="purpose" role="group" aria-labelledby="lPurpose">
+        <button type="button" data-v="buy" aria-pressed="true"></button>
+        <button type="button" data-v="rent" aria-pressed="false"></button>
+        <button type="button" data-v="mortgage" aria-pressed="false"></button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label class="lbl" for="area" id="lArea"></label>
+      <input type="text" id="area" autocomplete="off">
+      <p class="hint" id="areaHint"></p>
+      <span id="areaPh" hidden></span>
+    </fieldset>
+
+    <div class="row2">
+      <fieldset>
+        <label class="lbl" for="budget" id="lBudget"></label>
+        <div class="money">
+          <span class="cur">AED</span>
+          <input type="text" id="budget" inputmode="numeric" autocomplete="off">
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="lbl" for="beds" id="lBeds"></label>
+        <select id="beds"></select>
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <legend id="lPay"></legend>
+      <div class="seg two" id="pay" role="group" aria-labelledby="lPay">
+        <button type="button" data-v="cash" aria-pressed="true"></button>
+        <button type="button" data-v="finance" aria-pressed="false"></button>
+      </div>
+    </fieldset>
+
+    <div class="row2">
+      <fieldset>
+        <label class="lbl" for="name" id="lName"></label>
+        <input type="text" id="name" autocomplete="name">
+      </fieldset>
+      <fieldset>
+        <label class="lbl" for="phone" id="lPhone"></label>
+        <input type="text" id="phone" inputmode="tel" autocomplete="tel">
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <label class="lbl" for="notes" id="lNotes"></label>
+      <textarea id="notes"></textarea>
+    </fieldset>
+
+    <div class="consent">
+      <input type="checkbox" id="consent">
+      <label for="consent" id="lConsent"></label>
+    </div>
+
+    <div class="preview">
+      <b id="lPreview"></b>
+      <p id="previewText"></p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-wa" id="wa" href="#" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.02c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.03 8.03 0 0 1-1.24-4.24c0-4.44 3.61-8.05 8.06-8.05 4.44 0 8.05 3.61 8.05 8.05 0 4.45-3.61 8.11-7.83 8.11zm4.42-6.03c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.31-.74-1.79-.2-.47-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
+        <span id="tWa"></span>
+      </a>
+      <a class="btn btn-mail" id="mail" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span id="tMail"></span>
+      </a>
+    </div>
+    <p class="err" id="err"></p>
+    <p class="note" id="note"></p>
+  </form>
+
+  <div class="about">
+    <b id="lAbout"></b>
+    <p id="aboutText"></p>
+  </div>
+
+  <footer>
+    <span id="footLeft"></span>
+    <span><a href="https://wa.me/963995263075" rel="noopener">WhatsApp</a> · <a href="mailto:anas434qsameer@gmail.com">anas434qsameer@gmail.com</a></span>
+  </footer>
+</div>
+
+<script>
+const WA_NUMBER = "963995263075";
+const MAIL = "anas434qsameer@gmail.com";
+
+const I18N = {
+  ar: {
+    name:"العربية", dir:"rtl", title:"طلبات عقارات الإمارات — أنس الحمصي",
+    brand:"طلبات عقارات الإمارات",
+    h1:"قل لي ما تريد في الإمارات",
+    sub:"شراء أو إيجار أو رهن عقاري. تكتب طلبك هنا، وأوصله إلى مكاتب عقارية مرخّصة في الإمارات.",
+    lPurpose:"أريد", buy:"شراء", rent:"إيجار", mortgage:"رهن عقاري",
+    lArea:"المنطقة أو الإمارة", areaHint:"مثال: دبي مارينا، الخليج التجاري، أبوظبي، الشارقة",
+    lBudget:"الميزانية", lBeds:"غرف النوم", beds:["استوديو","غرفة واحدة","غرفتان","3 غرف","4 غرف","5 أو أكثر"],
+    lPay:"طريقة الدفع", cash:"نقداً", finance:"تمويل / رهن",
+    lName:"الاسم (اختياري)", lPhone:"رقمك (اختياري)",
+    lNotes:"ملاحظات (اختياري)",
+    lConsent:"أوافق على إرسال طلبي إلى مكاتب عقارية مرخّصة في الإمارات.",
+    lPreview:"رسالتك", tWa:"إرسال عبر واتساب", tMail:"إرسال بالبريد",
+    note:"لا تُحفظ أي بيانات في هذه الصفحة. الرسالة تُفتح في واتساب أو بريدك أنت، وأنت من يضغط إرسال.",
+    lAbout:"توضيح", about:"أنا وسيط إحالة مستقل، ولست مكتباً ولا وسيطاً عقارياً مرخّصاً. لا أنشر هنا أي وحدة أو سعر أو صور عقارات. أوصل طلبك إلى مكاتب عقارية مرخّصة في الإمارات بموافقتك فقط. هذه الصفحة دعوة لإرسال طلب، وليست عرضاً لعقار.",
+    foot:"أنس الحمصي — طلبات عقارات الإمارات",
+    err:"يرجى الموافقة على مشاركة الطلب أولاً.",
+    msgHead:"مرحباً أنس، لدي طلب عقاري في الإمارات:",
+    mPurpose:"الغرض", mArea:"المنطقة", mBudget:"الميزانية", mBeds:"غرف النوم", mPay:"الدفع",
+    mName:"الاسم", mPhone:"رقم التواصل", mNotes:"ملاحظات", mConsent:"الموافقة على مشاركة الطلب: نعم",
+    mFrom:"(أُرسلت من صفحة الطلبات)", any:"غير محدد", mailSubject:"طلب عقاري في الإمارات"
+  },
+  en: {
+    name:"English", dir:"ltr", title:"UAE property requests — Anas Alhomsi",
+    brand:"UAE property requests",
+    h1:"Tell me what you want in the UAE",
+    sub:"Buying, renting or a mortgage. Write your request here and I pass it to licensed UAE agencies.",
+    lPurpose:"I want to", buy:"Buy", rent:"Rent", mortgage:"Mortgage",
+    lArea:"Area or emirate", areaHint:"For example: Dubai Marina, Business Bay, Abu Dhabi, Sharjah",
+    lBudget:"Budget", lBeds:"Bedrooms", beds:["Studio","1 bedroom","2 bedrooms","3 bedrooms","4 bedrooms","5+"],
+    lPay:"Payment", cash:"Cash", finance:"Finance / mortgage",
+    lName:"Name (optional)", lPhone:"Your number (optional)",
+    lNotes:"Notes (optional)",
+    lConsent:"I agree to my request being sent to licensed UAE agencies.",
+    lPreview:"Your message", tWa:"Send on WhatsApp", tMail:"Send by email",
+    note:"Nothing is stored on this page. The message opens in your own WhatsApp or email app and you press send.",
+    lAbout:"Please note", about:"I am an independent referrer, not a licensed brokerage or property agent. I do not publish listings, prices or property photos here. I pass your request to licensed UAE agencies only with your consent. This page is an invitation to send a request, not an offer of any property.",
+    foot:"Anas Alhomsi — UAE property requests",
+    err:"Please tick the consent box first.",
+    msgHead:"Hello Anas, I have a property request in the UAE:",
+    mPurpose:"Purpose", mArea:"Area", mBudget:"Budget", mBeds:"Bedrooms", mPay:"Payment",
+    mName:"Name", mPhone:"Contact number", mNotes:"Notes", mConsent:"Consent to share the request: yes",
+    mFrom:"(sent from the request page)", any:"Not specified", mailSubject:"UAE property request"
+  },
+  ru: {
+    name:"Русский", dir:"ltr", title:"Запросы по недвижимости ОАЭ — Анас Альхомси",
+    brand:"Недвижимость ОАЭ",
+    h1:"Расскажите, что вы ищете в ОАЭ",
+    sub:"Покупка, аренда или ипотека. Напишите запрос здесь, и я передам его лицензированным агентствам ОАЭ.",
+    lPurpose:"Я хочу", buy:"Купить", rent:"Арендовать", mortgage:"Ипотека",
+    lArea:"Район или эмират", areaHint:"Например: Dubai Marina, Business Bay, Абу-Даби, Шарджа",
+    lBudget:"Бюджет", lBeds:"Спальни", beds:["Студия","1 спальня","2 спальни","3 спальни","4 спальни","5+"],
+    lPay:"Оплата", cash:"Наличными", finance:"Ипотека / кредит",
+    lName:"Имя (необязательно)", lPhone:"Ваш номер (необязательно)",
+    lNotes:"Комментарий (необязательно)",
+    lConsent:"Я согласен на передачу моего запроса лицензированным агентствам ОАЭ.",
+    lPreview:"Ваше сообщение", tWa:"Отправить в WhatsApp", tMail:"Отправить по почте",
+    note:"На этой странице ничего не сохраняется. Сообщение откроется в вашем WhatsApp или почте, и вы сами нажимаете «отправить».",
+    lAbout:"Важно", about:"Я независимый посредник, а не лицензированное агентство и не риелтор. Я не публикую здесь объявления, цены или фотографии объектов. Я передаю ваш запрос лицензированным агентствам ОАЭ только с вашего согласия. Эта страница — приглашение отправить запрос, а не предложение конкретного объекта.",
+    foot:"Анас Альхомси — недвижимость ОАЭ",
+    err:"Сначала отметьте согласие.",
+    msgHead:"Здравствуйте, Анас. У меня запрос по недвижимости в ОАЭ:",
+    mPurpose:"Цель", mArea:"Район", mBudget:"Бюджет", mBeds:"Спальни", mPay:"Оплата",
+    mName:"Имя", mPhone:"Контактный номер", mNotes:"Комментарий", mConsent:"Согласие на передачу запроса: да",
+    mFrom:"(отправлено со страницы запроса)", any:"Не указано", mailSubject:"Запрос по недвижимости ОАЭ"
+  },
+  fr: {
+    name:"Français", dir:"ltr", title:"Demandes immobilières aux Émirats — Anas Alhomsi",
+    brand:"Immobilier aux Émirats",
+    h1:"Dites-moi ce que vous cherchez aux Émirats",
+    sub:"Achat, location ou crédit. Écrivez votre demande ici, je la transmets à des agences agréées aux Émirats.",
+    lPurpose:"Je veux", buy:"Acheter", rent:"Louer", mortgage:"Crédit immobilier",
+    lArea:"Quartier ou émirat", areaHint:"Par exemple : Dubai Marina, Business Bay, Abou Dabi, Charjah",
+    lBudget:"Budget", lBeds:"Chambres", beds:["Studio","1 chambre","2 chambres","3 chambres","4 chambres","5 et plus"],
+    lPay:"Paiement", cash:"Comptant", finance:"Crédit / financement",
+    lName:"Nom (facultatif)", lPhone:"Votre numéro (facultatif)",
+    lNotes:"Remarques (facultatif)",
+    lConsent:"J'accepte que ma demande soit transmise à des agences agréées aux Émirats.",
+    lPreview:"Votre message", tWa:"Envoyer sur WhatsApp", tMail:"Envoyer par e-mail",
+    note:"Rien n'est enregistré sur cette page. Le message s'ouvre dans votre WhatsApp ou votre messagerie, et c'est vous qui appuyez sur envoyer.",
+    lAbout:"À savoir", about:"Je suis un apporteur d'affaires indépendant, pas une agence agréée ni un agent immobilier. Je ne publie ici aucune annonce, aucun prix ni photo de bien. Je transmets votre demande à des agences agréées aux Émirats uniquement avec votre accord. Cette page est une invitation à envoyer une demande, pas une offre de bien.",
+    foot:"Anas Alhomsi — immobilier aux Émirats",
+    err:"Veuillez d'abord cocher l'accord.",
+    msgHead:"Bonjour Anas, voici ma demande immobilière aux Émirats :",
+    mPurpose:"Objet", mArea:"Quartier", mBudget:"Budget", mBeds:"Chambres", mPay:"Paiement",
+    mName:"Nom", mPhone:"Numéro de contact", mNotes:"Remarques", mConsent:"Accord pour transmettre la demande : oui",
+    mFrom:"(envoyé depuis la page de demande)", any:"Non précisé", mailSubject:"Demande immobilière aux Émirats"
+  },
+  de: {
+    name:"Deutsch", dir:"ltr", title:"Immobilienanfragen VAE — Anas Alhomsi",
+    brand:"Immobilien in den VAE",
+    h1:"Sagen Sie mir, was Sie in den VAE suchen",
+    sub:"Kaufen, mieten oder finanzieren. Schreiben Sie Ihre Anfrage hier, ich leite sie an zugelassene Maklerbüros in den VAE weiter.",
+    lPurpose:"Ich möchte", buy:"Kaufen", rent:"Mieten", mortgage:"Finanzierung",
+    lArea:"Gegend oder Emirat", areaHint:"Zum Beispiel: Dubai Marina, Business Bay, Abu Dhabi, Sharjah",
+    lBudget:"Budget", lBeds:"Schlafzimmer", beds:["Studio","1 Schlafzimmer","2 Schlafzimmer","3 Schlafzimmer","4 Schlafzimmer","5+"],
+    lPay:"Zahlung", cash:"Bargeld", finance:"Finanzierung / Kredit",
+    lName:"Name (optional)", lPhone:"Ihre Nummer (optional)",
+    lNotes:"Anmerkungen (optional)",
+    lConsent:"Ich bin einverstanden, dass meine Anfrage an zugelassene Maklerbüros in den VAE weitergeleitet wird.",
+    lPreview:"Ihre Nachricht", tWa:"Per WhatsApp senden", tMail:"Per E-Mail senden",
+    note:"Auf dieser Seite wird nichts gespeichert. Die Nachricht öffnet sich in Ihrem WhatsApp oder E-Mail-Programm, und Sie drücken selbst auf Senden.",
+    lAbout:"Hinweis", about:"Ich bin ein unabhängiger Vermittler, kein zugelassenes Maklerbüro und kein Immobilienmakler. Ich veröffentliche hier keine Angebote, Preise oder Objektfotos. Ich leite Ihre Anfrage nur mit Ihrer Zustimmung an zugelassene Maklerbüros in den VAE weiter. Diese Seite ist eine Einladung, eine Anfrage zu senden, kein Angebot für ein Objekt.",
+    foot:"Anas Alhomsi — Immobilien in den VAE",
+    err:"Bitte bestätigen Sie zuerst die Zustimmung.",
+    msgHead:"Hallo Anas, ich habe eine Immobilienanfrage in den VAE:",
+    mPurpose:"Zweck", mArea:"Gegend", mBudget:"Budget", mBeds:"Schlafzimmer", mPay:"Zahlung",
+    mName:"Name", mPhone:"Kontaktnummer", mNotes:"Anmerkungen", mConsent:"Zustimmung zur Weitergabe: ja",
+    mFrom:"(gesendet über die Anfrageseite)", any:"Nicht angegeben", mailSubject:"Immobilienanfrage VAE"
+  },
+  fa: {
+    name:"فارسی", dir:"rtl", title:"درخواست ملک در امارات — انس الحمصی",
+    brand:"درخواست ملک در امارات",
+    h1:"بگویید در امارات چه می‌خواهید",
+    sub:"خرید، اجاره یا وام مسکن. درخواستتان را اینجا بنویسید تا آن را به بنگاه‌های دارای مجوز در امارات برسانم.",
+    lPurpose:"می‌خواهم", buy:"خرید", rent:"اجاره", mortgage:"وام مسکن",
+    lArea:"منطقه یا امارت", areaHint:"مثلاً: دبی مارینا، بیزنس بی، ابوظبی، شارجه",
+    lBudget:"بودجه", lBeds:"اتاق خواب", beds:["استودیو","۱ اتاق","۲ اتاق","۳ اتاق","۴ اتاق","۵ و بیشتر"],
+    lPay:"روش پرداخت", cash:"نقدی", finance:"وام / تسهیلات",
+    lName:"نام (اختیاری)", lPhone:"شماره تماس (اختیاری)",
+    lNotes:"توضیحات (اختیاری)",
+    lConsent:"موافقم درخواستم به بنگاه‌های دارای مجوز در امارات ارسال شود.",
+    lPreview:"پیام شما", tWa:"ارسال با واتساپ", tMail:"ارسال با ایمیل",
+    note:"هیچ اطلاعاتی در این صفحه ذخیره نمی‌شود. پیام در واتساپ یا ایمیل خودتان باز می‌شود و خودتان آن را ارسال می‌کنید.",
+    lAbout:"توضیح", about:"من واسطهٔ معرفی مستقل هستم، نه بنگاه دارای مجوز و نه مشاور املاک. در این صفحه هیچ آگهی، قیمت یا عکس ملکی منتشر نمی‌شود. درخواست شما را فقط با موافقت خودتان به بنگاه‌های دارای مجوز در امارات می‌رسانم. این صفحه دعوت به ارسال درخواست است، نه پیشنهاد یک ملک مشخص.",
+    foot:"انس الحمصی — درخواست ملک در امارات",
+    err:"لطفاً ابتدا موافقت را علامت بزنید.",
+    msgHead:"سلام انس، من یک درخواست ملکی در امارات دارم:",
+    mPurpose:"هدف", mArea:"منطقه", mBudget:"بودجه", mBeds:"اتاق خواب", mPay:"پرداخت",
+    mName:"نام", mPhone:"شماره تماس", mNotes:"توضیحات", mConsent:"موافقت با ارسال درخواست: بله",
+    mFrom:"(ارسال‌شده از صفحهٔ درخواست)", any:"مشخص نشده", mailSubject:"درخواست ملک در امارات"
+  },
+  tr: {
+    name:"Türkçe", dir:"ltr", title:"BAE gayrimenkul talepleri — Anas Alhomsi",
+    brand:"BAE gayrimenkul talepleri",
+    h1:"BAE'de ne aradığınızı söyleyin",
+    sub:"Satın alma, kiralama veya mortgage. Talebinizi buraya yazın, BAE'de lisanslı acentelere iletiyorum.",
+    lPurpose:"İstiyorum", buy:"Satın almak", rent:"Kiralamak", mortgage:"Mortgage",
+    lArea:"Bölge veya emirlik", areaHint:"Örneğin: Dubai Marina, Business Bay, Abu Dabi, Şarja",
+    lBudget:"Bütçe", lBeds:"Yatak odası", beds:["Stüdyo","1 oda","2 oda","3 oda","4 oda","5+"],
+    lPay:"Ödeme", cash:"Nakit", finance:"Kredi / mortgage",
+    lName:"Ad (isteğe bağlı)", lPhone:"Numaranız (isteğe bağlı)",
+    lNotes:"Notlar (isteğe bağlı)",
+    lConsent:"Talebimin BAE'de lisanslı acentelere iletilmesini kabul ediyorum.",
+    lPreview:"Mesajınız", tWa:"WhatsApp ile gönder", tMail:"E-posta ile gönder",
+    note:"Bu sayfada hiçbir veri saklanmaz. Mesaj kendi WhatsApp veya e-posta uygulamanızda açılır ve gönderme düğmesine siz basarsınız.",
+    lAbout:"Bilgi", about:"Ben bağımsız bir yönlendiriciyim; lisanslı bir acente veya emlak danışmanı değilim. Burada ilan, fiyat veya gayrimenkul fotoğrafı yayınlamıyorum. Talebinizi yalnızca onayınızla BAE'de lisanslı acentelere iletiyorum. Bu sayfa bir talep gönderme davetidir, belirli bir gayrimenkul teklifi değildir.",
+    foot:"Anas Alhomsi — BAE gayrimenkul talepleri",
+    err:"Lütfen önce onay kutusunu işaretleyin.",
+    msgHead:"Merhaba Anas, BAE'de bir gayrimenkul talebim var:",
+    mPurpose:"Amaç", mArea:"Bölge", mBudget:"Bütçe", mBeds:"Yatak odası", mPay:"Ödeme",
+    mName:"Ad", mPhone:"İletişim numarası", mNotes:"Notlar", mConsent:"Talebin paylaşılmasına onay: evet",
+    mFrom:"(talep sayfasından gönderildi)", any:"Belirtilmedi", mailSubject:"BAE gayrimenkul talebi"
+  },
+  zh: {
+    name:"中文", dir:"ltr", title:"阿联酋房产需求 — Anas Alhomsi",
+    brand:"阿联酋房产需求",
+    h1:"告诉我您在阿联酋的需求",
+    sub:"买房、租房或按揭。在这里写下您的需求，我会转交给阿联酋持牌中介公司。",
+    lPurpose:"我想要", buy:"买房", rent:"租房", mortgage:"按揭",
+    lArea:"区域或酋长国", areaHint:"例如：迪拜码头、商业湾、阿布扎比、沙迦",
+    lBudget:"预算", lBeds:"卧室", beds:["单间","1 卧","2 卧","3 卧","4 卧","5 卧以上"],
+    lPay:"付款方式", cash:"现金", finance:"按揭 / 贷款",
+    lName:"姓名（可选）", lPhone:"您的电话（可选）",
+    lNotes:"备注（可选）",
+    lConsent:"我同意将我的需求发送给阿联酋持牌中介公司。",
+    lPreview:"您的信息", tWa:"通过 WhatsApp 发送", tMail:"通过邮件发送",
+    note:"本页面不保存任何数据。信息会在您自己的 WhatsApp 或邮箱中打开，由您本人点击发送。",
+    lAbout:"说明", about:"我是独立的推荐人，不是持牌中介公司，也不是房产经纪人。这里不发布任何房源、价格或房产照片。我只在您同意的情况下把您的需求转交给阿联酋持牌中介公司。本页面是邀请您发送需求的入口，不是任何房产的要约。",
+    foot:"Anas Alhomsi — 阿联酋房产需求",
+    err:"请先勾选同意。",
+    msgHead:"你好 Anas，我有一个阿联酋房产需求：",
+    mPurpose:"目的", mArea:"区域", mBudget:"预算", mBeds:"卧室", mPay:"付款",
+    mName:"姓名", mPhone:"联系电话", mNotes:"备注", mConsent:"同意转交需求：是",
+    mFrom:"（从需求页面发送）", any:"未填写", mailSubject:"阿联酋房产需求"
+  }
+};
+
+const ORDER = ["ar","en","ru","fr","de","fa","tr","zh"];
+const $ = (id) => document.getElementById(id);
+let lang = "ar";
+let purpose = "buy";
+let pay = "cash";
+
+function detectLang(){
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p && I18N[p]) return p;
+  const saved = (() => { try { return localStorage.getItem("uae_lang"); } catch(e){ return null; } })();
+  if (saved && I18N[saved]) return saved;
+  const nav = (navigator.language || "en").slice(0,2).toLowerCase();
+  if (I18N[nav]) return nav;
+  if (nav === "zh") return "zh";
+  return "en";
+}
+
+function buildLangs(){
+  const box = $("langs");
+  box.innerHTML = "";
+  ORDER.forEach((code) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = I18N[code].name;
+    b.setAttribute("aria-pressed", String(code === lang));
+    b.addEventListener("click", () => setLang(code));
+    box.appendChild(b);
+  });
+}
+
+function setLang(code){
+  lang = code;
+  const t = I18N[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+  try { localStorage.setItem("uae_lang", code); } catch(e){}
+
+  $("brandSub").textContent = t.brand;
+  $("h1").textContent = t.h1;
+  $("sub").textContent = t.sub;
+  $("lPurpose").textContent = t.lPurpose;
+  const pb = $("purpose").querySelectorAll("button");
+  pb[0].textContent = t.buy; pb[1].textContent = t.rent; pb[2].textContent = t.mortgage;
+  $("lArea").textContent = t.lArea;
+  $("area").placeholder = "";
+  $("areaHint").textContent = t.areaHint;
+  $("lBudget").textContent = t.lBudget;
+  $("lBeds").textContent = t.lBeds;
+  const sel = $("beds");
+  sel.innerHTML = "";
+  t.beds.forEach((label, i) => {
+    const o = document.createElement("option");
+    o.value = i === 0 ? "studio" : String(i);
+    o.textContent = label;
+    sel.appendChild(o);
+  });
+  sel.value = "2";
+  $("lPay").textContent = t.lPay;
+  const payb = $("pay").querySelectorAll("button");
+  payb[0].textContent = t.cash; payb[1].textContent = t.finance;
+  $("lName").textContent = t.lName;
+  $("lPhone").textContent = t.lPhone;
+  $("lNotes").textContent = t.lNotes;
+  $("lConsent").textContent = t.lConsent;
+  $("lPreview").textContent = t.lPreview;
+  $("tWa").textContent = t.tWa;
+  $("tMail").textContent = t.tMail;
+  $("note").textContent = t.note;
+  $("lAbout").textContent = t.lAbout;
+  $("aboutText").textContent = t.about;
+  $("footLeft").textContent = t.foot;
+  $("err").textContent = t.err;
+
+  Array.from($("langs").children).forEach((b, i) => {
+    b.setAttribute("aria-pressed", String(ORDER[i] === code));
+  });
+  update();
+}
+
+function currentMessage(){
+  const t = I18N[lang];
+  const bedsLabel = t.beds[Array.from($("beds").options).findIndex(o => o.selected)];
+  const purposeLabel = purpose === "buy" ? t.buy : purpose === "rent" ? t.rent : t.mortgage;
+  const payLabel = pay === "cash" ? t.cash : t.finance;
+  const area = $("area").value.trim();
+  const budget = $("budget").value.trim();
+  const name = $("name").value.trim();
+  const phone = $("phone").value.trim();
+  const notes = $("notes").value.trim();
+  const lines = [
+    t.msgHead,
+    "• " + t.mPurpose + ": " + purposeLabel,
+    "• " + t.mArea + ": " + (area || t.any),
+    "• " + t.mBudget + ": " + (budget ? "AED " + budget : t.any),
+    "• " + t.mBeds + ": " + bedsLabel,
+    "• " + t.mPay + ": " + payLabel
+  ];
+  if (name) lines.push("• " + t.mName + ": " + name);
+  if (phone) lines.push("• " + t.mPhone + ": " + phone);
+  if (notes) lines.push("• " + t.mNotes + ": " + notes);
+  lines.push(t.mConsent);
+  lines.push(t.mFrom);
+  return lines.join("\n");
+}
+
+function update(){
+  const t = I18N[lang];
+  const msg = currentMessage();
+  $("previewText").textContent = msg;
+  $("wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  $("mail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(t.mailSubject) + "&body=" + encodeURIComponent(msg);
+}
+
+function guard(e){
+  if (!$("consent").checked) {
+    e.preventDefault();
+    $("err").classList.add("on");
+    $("consent").focus();
+    return;
+  }
+  $("err").classList.remove("on");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  lang = detectLang();
+  buildLangs();
+
+  $("purpose").querySelectorAll("button").forEach((b) => {
+    b.addEventListener("click", () => {
+      purpose = b.dataset.v;
+      $("purpose").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      update();
+    });
+  });
+  $("pay").querySelectorAll("button").forEach((b) => {
+    b.addEventListener("click", () => {
+      pay = b.dataset.v;
+      $("pay").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      update();
+    });
+  });
+  ["area","budget","name","phone","notes"].forEach((id) => $(id).addEventListener("input", update));
+  $("beds").addEventListener("change", update);
+  $("wa").addEventListener("click", guard);
+  $("mail").addEventListener("click", guard);
+  $("form").addEventListener("submit", (e) => e.preventDefault());
+
+  setLang(lang);
+});
+</script>
+</body>
+</html>
