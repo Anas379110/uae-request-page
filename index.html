@@ -113,6 +113,7 @@
     transition:transform .12s,background .15s,box-shadow .15s}
   .btn svg{width:19px;height:19px;flex:none}
   .btn:active{transform:translateY(1px)}
+  .btn.off{opacity:.55;cursor:not-allowed;filter:grayscale(.3)}
   .btn-wa{background:#1fbf8f;color:#053129;box-shadow:0 10px 24px rgba(31,191,143,.26)}
   .btn-wa:hover{background:#27d19d}
   .btn-mail{background:transparent;color:#e2f0e9;border-color:rgba(255,255,255,.3)}
@@ -289,7 +290,7 @@ const I18N = {
     err:"يرجى الموافقة على مشاركة الطلب أولاً.",
     msgHead:"مرحباً أنس، لدي طلب عقاري في الإمارات:",
     mPurpose:"الغرض", mArea:"المنطقة", mBudget:"الميزانية", mBeds:"غرف النوم", mPay:"الدفع",
-    mName:"الاسم", mPhone:"رقم التواصل", mNotes:"ملاحظات", mConsent:"الموافقة على مشاركة الطلب: نعم",
+    mName:"الاسم", mPhone:"رقم التواصل", mNotes:"ملاحظات", mConsent:"الموافقة على مشاركة الطلب: نعم", yes:"نعم", no:"لا",
     mFrom:"(أُرسلت من صفحة الطلبات)", any:"غير محدد", mailSubject:"طلب عقاري في الإمارات"
   },
   en: {
@@ -311,7 +312,7 @@ const I18N = {
     err:"Please tick the consent box first.",
     msgHead:"Hello Anas, I have a property request in the UAE:",
     mPurpose:"Purpose", mArea:"Area", mBudget:"Budget", mBeds:"Bedrooms", mPay:"Payment",
-    mName:"Name", mPhone:"Contact number", mNotes:"Notes", mConsent:"Consent to share the request: yes",
+    mName:"Name", mPhone:"Contact number", mNotes:"Notes", mConsent:"Consent to share the request: yes", yes:"yes", no:"no",
     mFrom:"(sent from the request page)", any:"Not specified", mailSubject:"UAE property request"
   },
   ru: {
@@ -333,7 +334,7 @@ const I18N = {
     err:"Сначала отметьте согласие.",
     msgHead:"Здравствуйте, Анас. У меня запрос по недвижимости в ОАЭ:",
     mPurpose:"Цель", mArea:"Район", mBudget:"Бюджет", mBeds:"Спальни", mPay:"Оплата",
-    mName:"Имя", mPhone:"Контактный номер", mNotes:"Комментарий", mConsent:"Согласие на передачу запроса: да",
+    mName:"Имя", mPhone:"Контактный номер", mNotes:"Комментарий", mConsent:"Согласие на передачу запроса: да", yes:"да", no:"нет",
     mFrom:"(отправлено со страницы запроса)", any:"Не указано", mailSubject:"Запрос по недвижимости ОАЭ"
   },
   fr: {
@@ -355,7 +356,7 @@ const I18N = {
     err:"Veuillez d'abord cocher l'accord.",
     msgHead:"Bonjour Anas, voici ma demande immobilière aux Émirats :",
     mPurpose:"Objet", mArea:"Quartier", mBudget:"Budget", mBeds:"Chambres", mPay:"Paiement",
-    mName:"Nom", mPhone:"Numéro de contact", mNotes:"Remarques", mConsent:"Accord pour transmettre la demande : oui",
+    mName:"Nom", mPhone:"Numéro de contact", mNotes:"Remarques", mConsent:"Accord pour transmettre la demande : oui", yes:"oui", no:"non",
     mFrom:"(envoyé depuis la page de demande)", any:"Non précisé", mailSubject:"Demande immobilière aux Émirats"
   },
   de: {
@@ -377,7 +378,7 @@ const I18N = {
     err:"Bitte bestätigen Sie zuerst die Zustimmung.",
     msgHead:"Hallo Anas, ich habe eine Immobilienanfrage in den VAE:",
     mPurpose:"Zweck", mArea:"Gegend", mBudget:"Budget", mBeds:"Schlafzimmer", mPay:"Zahlung",
-    mName:"Name", mPhone:"Kontaktnummer", mNotes:"Anmerkungen", mConsent:"Zustimmung zur Weitergabe: ja",
+    mName:"Name", mPhone:"Kontaktnummer", mNotes:"Anmerkungen", mConsent:"Zustimmung zur Weitergabe: ja", yes:"ja", no:"nein",
     mFrom:"(gesendet über die Anfrageseite)", any:"Nicht angegeben", mailSubject:"Immobilienanfrage VAE"
   },
   fa: {
@@ -399,7 +400,7 @@ const I18N = {
     err:"لطفاً ابتدا موافقت را علامت بزنید.",
     msgHead:"سلام انس، من یک درخواست ملکی در امارات دارم:",
     mPurpose:"هدف", mArea:"منطقه", mBudget:"بودجه", mBeds:"اتاق خواب", mPay:"پرداخت",
-    mName:"نام", mPhone:"شماره تماس", mNotes:"توضیحات", mConsent:"موافقت با ارسال درخواست: بله",
+    mName:"نام", mPhone:"شماره تماس", mNotes:"توضیحات", mConsent:"موافقت با ارسال درخواست: بله", yes:"بله", no:"خیر",
     mFrom:"(ارسال‌شده از صفحهٔ درخواست)", any:"مشخص نشده", mailSubject:"درخواست ملک در امارات"
   },
   ur: {
@@ -421,7 +422,7 @@ const I18N = {
     err:"پہلے رضامندی کا خانہ نشان زد کریں۔",
     msgHead:"السلام علیکم انس، میری امارات میں جائیداد کی درخواست ہے:",
     mPurpose:"مقصد", mArea:"علاقہ", mBudget:"بجٹ", mBeds:"بیڈروم", mPay:"ادائیگی",
-    mName:"نام", mPhone:"رابطہ نمبر", mNotes:"نوٹس", mConsent:"درخواست شیئر کرنے کی رضامندی: ہاں",
+    mName:"نام", mPhone:"رابطہ نمبر", mNotes:"نوٹس", mConsent:"درخواست شیئر کرنے کی رضامندی: ہاں", yes:"ہاں", no:"نہیں",
     mFrom:"(درخواست صفحے سے بھیجا گیا)", any:"غیر متعین", mailSubject:"امارات میں جائیداد کی درخواست"
   },
   hi: {
@@ -443,7 +444,7 @@ const I18N = {
     err:"पहले सहमति का बॉक्स चुनें।",
     msgHead:"नमस्ते Anas, मेरा UAE में संपत्ति का अनुरोध है:",
     mPurpose:"उद्देश्य", mArea:"इलाका", mBudget:"बजट", mBeds:"बेडरूम", mPay:"भुगतान",
-    mName:"नाम", mPhone:"संपर्क नंबर", mNotes:"टिप्पणी", mConsent:"अनुरोध साझा करने की सहमति: हाँ",
+    mName:"नाम", mPhone:"संपर्क नंबर", mNotes:"टिप्पणी", mConsent:"अनुरोध साझा करने की सहमति: हाँ", yes:"हाँ", no:"नहीं",
     mFrom:"(अनुरोध पेज से भेजा गया)", any:"निर्दिष्ट नहीं", mailSubject:"UAE संपत्ति अनुरोध"
   },
   es: {
@@ -465,7 +466,7 @@ const I18N = {
     err:"Marque primero el consentimiento.",
     msgHead:"Hola Anas, tengo una solicitud inmobiliaria en los EAU:",
     mPurpose:"Objetivo", mArea:"Zona", mBudget:"Presupuesto", mBeds:"Habitaciones", mPay:"Pago",
-    mName:"Nombre", mPhone:"Número de contacto", mNotes:"Notas", mConsent:"Consentimiento para compartir la solicitud: sí",
+    mName:"Nombre", mPhone:"Número de contacto", mNotes:"Notas", mConsent:"Consentimiento para compartir la solicitud: sí", yes:"sí", no:"no",
     mFrom:"(enviado desde la página de solicitudes)", any:"No indicado", mailSubject:"Solicitud inmobiliaria en los EAU"
   },
   it: {
@@ -487,7 +488,7 @@ const I18N = {
     err:"Segni prima il consenso.",
     msgHead:"Salve Anas, ho una richiesta immobiliare negli EAU:",
     mPurpose:"Scopo", mArea:"Zona", mBudget:"Budget", mBeds:"Camere", mPay:"Pagamento",
-    mName:"Nome", mPhone:"Numero di contatto", mNotes:"Note", mConsent:"Consenso a condividere la richiesta: sì",
+    mName:"Nome", mPhone:"Numero di contatto", mNotes:"Note", mConsent:"Consenso a condividere la richiesta: sì", yes:"sì", no:"no",
     mFrom:"(inviato dalla pagina delle richieste)", any:"Non indicato", mailSubject:"Richiesta immobiliare negli EAU"
   },
   pt: {
@@ -509,7 +510,7 @@ const I18N = {
     err:"Marque primeiro o consentimento.",
     msgHead:"Olá Anas, tenho um pedido imobiliário nos EAU:",
     mPurpose:"Objetivo", mArea:"Zona", mBudget:"Orçamento", mBeds:"Quartos", mPay:"Pagamento",
-    mName:"Nome", mPhone:"Número de contacto", mNotes:"Notas", mConsent:"Consentimento para partilhar o pedido: sim",
+    mName:"Nome", mPhone:"Número de contacto", mNotes:"Notas", mConsent:"Consentimento para partilhar o pedido: sim", yes:"sim", no:"não",
     mFrom:"(enviado da página de pedidos)", any:"Não indicado", mailSubject:"Pedido imobiliário nos EAU"
   },
   nl: {
@@ -531,7 +532,7 @@ const I18N = {
     err:"Vink eerst de toestemming aan.",
     msgHead:"Hallo Anas, ik heb een vastgoedaanvraag in de VAE:",
     mPurpose:"Doel", mArea:"Gebied", mBudget:"Budget", mBeds:"Slaapkamers", mPay:"Betaling",
-    mName:"Naam", mPhone:"Contactnummer", mNotes:"Opmerkingen", mConsent:"Toestemming om de aanvraag te delen: ja",
+    mName:"Naam", mPhone:"Contactnummer", mNotes:"Opmerkingen", mConsent:"Toestemming om de aanvraag te delen: ja", yes:"ja", no:"nee",
     mFrom:"(verstuurd vanaf de aanvraagpagina)", any:"Niet opgegeven", mailSubject:"Vastgoedaanvraag VAE"
   },
   pl: {
@@ -553,7 +554,7 @@ const I18N = {
     err:"Najpierw zaznacz zgodę.",
     msgHead:"Dzień dobry Anas, mam zapytanie o nieruchomość w ZEA:",
     mPurpose:"Cel", mArea:"Okolica", mBudget:"Budżet", mBeds:"Sypialnie", mPay:"Płatność",
-    mName:"Imię", mPhone:"Numer kontaktowy", mNotes:"Uwagi", mConsent:"Zgoda na przekazanie zapytania: tak",
+    mName:"Imię", mPhone:"Numer kontaktowy", mNotes:"Uwagi", mConsent:"Zgoda na przekazanie zapytania: tak", yes:"tak", no:"nie",
     mFrom:"(wysłano ze strony zapytań)", any:"Nie podano", mailSubject:"Zapytanie o nieruchomość w ZEA"
   },
   uk: {
@@ -575,7 +576,7 @@ const I18N = {
     err:"Спочатку позначте згоду.",
     msgHead:"Вітаю, Анасе. У мене запит щодо нерухомості в ОАЕ:",
     mPurpose:"Мета", mArea:"Район", mBudget:"Бюджет", mBeds:"Спальні", mPay:"Оплата",
-    mName:"Ім'я", mPhone:"Контактний номер", mNotes:"Примітки", mConsent:"Згода на передачу запиту: так",
+    mName:"Ім'я", mPhone:"Контактний номер", mNotes:"Примітки", mConsent:"Згода на передачу запиту: так", yes:"так", no:"ні",
     mFrom:"(надіслано зі сторінки запитів)", any:"Не вказано", mailSubject:"Запит щодо нерухомості в ОАЕ"
   },
   he: {
@@ -597,7 +598,7 @@ const I18N = {
     err:"יש לסמן קודם את ההסכמה.",
     msgHead:"שלום אנאס, יש לי בקשת נדל״ן באיחוד האמירויות:",
     mPurpose:"מטרה", mArea:"אזור", mBudget:"תקציב", mBeds:"חדרי שינה", mPay:"תשלום",
-    mName:"שם", mPhone:"מספר ליצירת קשר", mNotes:"הערות", mConsent:"הסכמה לשיתוף הבקשה: כן",
+    mName:"שם", mPhone:"מספר ליצירת קשר", mNotes:"הערות", mConsent:"הסכמה לשיתוף הבקשה: כן", yes:"כן", no:"לא",
     mFrom:"(נשלח מעמוד הבקשות)", any:"לא צוין", mailSubject:"בקשת נדל״ן באיחוד האמירויות"
   },
   ko: {
@@ -619,15 +620,15 @@ const I18N = {
     err:"먼저 동의에 체크해 주세요.",
     msgHead:"안녕하세요 Anas, UAE 부동산 요청이 있습니다:",
     mPurpose:"목적", mArea:"지역", mBudget:"예산", mBeds:"침실", mPay:"결제",
-    mName:"이름", mPhone:"연락처", mNotes:"메모", mConsent:"요청 공유 동의: 예",
+    mName:"이름", mPhone:"연락처", mNotes:"메모", mConsent:"요청 공유 동의: 예", yes:"예", no:"아니요",
     mFrom:"(요청 페이지에서 전송됨)", any:"미기재", mailSubject:"UAE 부동산 요청"
   },
   tr: {
     name:"Türkçe", dir:"ltr", title:"BAE gayrimenkul talepleri — Anas Alhomsi",
     brand:"BAE gayrimenkul talepleri",
     h1:"BAE'de ne aradığınızı söyleyin",
-    sub:"Satın alma, kiralama veya mortgage. Talebinizi buraya yazın, BAE'de lisanslı acentelere iletiyorum.",
-    lPurpose:"İstiyorum", buy:"Satın almak", rent:"Kiralamak", mortgage:"Mortgage",
+    sub:"Satın alma, kiralama veya konut kredisi. Talebinizi buraya yazın, BAE'de lisanslı acentelere iletiyorum.",
+    lPurpose:"İstiyorum", buy:"Satın almak", rent:"Kiralamak", mortgage:"Konut kredisi",
     lArea:"Bölge veya emirlik", areaHint:"Örneğin: Dubai Marina, Business Bay, Abu Dabi, Şarja",
     lBudget:"Bütçe", lBeds:"Yatak odası", beds:["Stüdyo","1 oda","2 oda","3 oda","4 oda","5+"],
     lPay:"Ödeme", cash:"Nakit", finance:"Kredi / mortgage",
@@ -641,7 +642,7 @@ const I18N = {
     err:"Lütfen önce onay kutusunu işaretleyin.",
     msgHead:"Merhaba Anas, BAE'de bir gayrimenkul talebim var:",
     mPurpose:"Amaç", mArea:"Bölge", mBudget:"Bütçe", mBeds:"Yatak odası", mPay:"Ödeme",
-    mName:"Ad", mPhone:"İletişim numarası", mNotes:"Notlar", mConsent:"Talebin paylaşılmasına onay: evet",
+    mName:"Ad", mPhone:"İletişim numarası", mNotes:"Notlar", mConsent:"Talebin paylaşılmasına onay: evet", yes:"evet", no:"hayır",
     mFrom:"(talep sayfasından gönderildi)", any:"Belirtilmedi", mailSubject:"BAE gayrimenkul talebi"
   },
   zh: {
@@ -663,7 +664,7 @@ const I18N = {
     err:"请先勾选同意。",
     msgHead:"你好 Anas，我有一个阿联酋房产需求：",
     mPurpose:"目的", mArea:"区域", mBudget:"预算", mBeds:"卧室", mPay:"付款",
-    mName:"姓名", mPhone:"联系电话", mNotes:"备注", mConsent:"同意转交需求：是",
+    mName:"姓名", mPhone:"联系电话", mNotes:"备注", mConsent:"同意转交需求：是", yes:"是", no:"否",
     mFrom:"（从需求页面发送）", any:"未填写", mailSubject:"阿联酋房产需求"
   }
 };
@@ -766,9 +767,16 @@ function currentMessage(){
   if (name) lines.push("• " + t.mName + ": " + name);
   if (phone) lines.push("• " + t.mPhone + ": " + phone);
   if (notes) lines.push("• " + t.mNotes + ": " + notes);
-  lines.push(t.mConsent);
+  lines.push(consentLine(t));
   lines.push(t.mFrom);
   return lines.join("\n");
+}
+
+function consentLine(t){
+  const raw = t.mConsent || "";
+  const i = Math.max(raw.lastIndexOf(":"), raw.lastIndexOf("\uff1a"));
+  const label = i > 0 ? raw.slice(0, i + 1) : raw;
+  return label + " " + ($("consent").checked ? (t.yes || "yes") : (t.no || "no"));
 }
 
 function update(){
@@ -777,6 +785,12 @@ function update(){
   $("previewText").textContent = msg;
   $("wa").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
   $("mail").href = "mailto:" + MAIL + "?subject=" + encodeURIComponent(t.mailSubject) + "&body=" + encodeURIComponent(msg);
+  const ok = $("consent").checked;
+  ["wa","mail"].forEach((id) => {
+    const el = $(id);
+    el.classList.toggle("off", !ok);
+    el.setAttribute("aria-disabled", String(!ok));
+  });
 }
 
 function guard(e){
@@ -809,6 +823,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   ["area","budget","name","phone","notes"].forEach((id) => $(id).addEventListener("input", update));
   $("beds").addEventListener("change", update);
+  $("consent").addEventListener("change", update);
   $("wa").addEventListener("click", guard);
   $("mail").addEventListener("click", guard);
   $("form").addEventListener("submit", (e) => e.preventDefault());
